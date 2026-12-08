@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOLA ATELIER (Nafis Moda) — Ayollar Kiyimlari Do'koni</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display for editorial boutique elegance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            rosewood: '#9e3b52',
+            burgundy: '#6e2337',
+            gold: '#c59b52',
+            blush: '#fdf2f4',
+            plum: '#3d1e2b',
+            sand: '#faf7f5',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom CSS Animations & Visual Polish */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes shimmerBadge {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(197, 155, 82, 0.25); }
+      50% { box-shadow: 0 0 14px 2px rgba(197, 155, 82, 0.45); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    .animate-fade-up {
+      animation: fadeInUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-modal-pop {
+      animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-shimmer-gold {
+      animation: shimmerBadge 3s ease-in-out infinite;
+    }
+
+    /* Scroll reveal utility */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Product card hover elevation & photo zoom */
+    .product-card {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 38px -12px rgba(61, 30, 43, 0.16);
+      border-color: rgba(158, 59, 82, 0.4);
+    }
+    .product-card .photo-zoom {
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-card:hover .photo-zoom {
+      transform: scale(1.07);
+    }
+
+    /* Button interactive press */
+    .btn-press {
+      transition: transform 0.16s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-press:hover {
+      box-shadow: 0 8px 18px -6px rgba(158, 59, 82, 0.45);
+    }
+    .btn-press:active {
+      transform: scale(0.97);
+    }
+
+    /* Subtle pattern background */
+    .hero-pattern {
+      background-color: #fdf7f8;
+      background-image:
+        radial-gradient(at 15% 20%, rgba(158, 59, 82, 0.09) 0px, transparent 50%),
+        radial-gradient(at 85% 25%, rgba(197, 155, 82, 0.14) 0px, transparent 52%),
+        radial-gradient(at 50% 90%, rgba(180, 120, 100, 0.08) 0px, transparent 55%);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #faf7f5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #dec6cd;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9e3b52;
+    }
+  </style>
+</head>
+<body class="bg-sand text-plum font-sans antialiased selection:bg-rosewood selection:text-white">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-plum text-rose-50 text-xs sm:text-sm py-2.5 px-4 text-center border-b border-gold/25">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
+      <span class="inline-flex items-center gap-1.5 font-medium">
+        <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+        O'zbekiston bo'ylab barcha shahar va viloyatlarga yetkazib berish mavjud!
+      </span>
+      <span class="hidden sm:inline text-gold">•</span>
+      <span class="text-rose-200 font-medium">LOLA ATELIER • Nafis Moda yangi kolleksiyasi</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-rose-100 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rosewood via-burgundy to-plum flex items-center justify-center text-white shadow-sm border border-gold/40 group-hover:rotate-6 transition-transform duration-300">
+          <svg class="w-5 h-5 text-rose-100" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8L12 3z" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-serif text-lg sm:text-2xl font-bold tracking-tight text-plum block leading-none">
+            LOLA ATELIER <span class="text-rosewood font-normal text-sm sm:text-base">/ Nafis Moda</span>
+          </span>
+          <span class="text-[11px] uppercase tracking-widest text-gold font-semibold">Ayollar liboslari butigi</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-plum/80">
+        <a href="#kolleksiya" class="hover:text-rosewood transition-colors py-1">Kolleksiya</a>
+        <a href="#afzalliklar" class="hover:text-rosewood transition-colors py-1">Afzalliklar</a>
+        <a href="#buyurtma-bolimi" class="hover:text-rosewood transition-colors py-1">Ma'lumot to'ldirish</a>
+        <a href="#aloqa" class="hover:text-rosewood transition-colors py-1">Aloqa</a>
+      </nav>
+
+      <!-- Action Buttons: Cart & Quick Order -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <button
+          id="openCartBtn"
+          type="button"
+          class="relative inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-blush hover:bg-rose-100 text-plum font-medium text-sm border border-rose-200/80 transition btn-press cursor-pointer"
+          aria-label="Savatni ochish"
+        >
+          <svg class="w-5 h-5 text-rosewood" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline">Savat</span>
+          <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full text-xs font-bold bg-rosewood text-white">
+            0
+          </span>
+        </button>
+
+        <button
+          id="openDirectOrderBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-rosewood hover:bg-burgundy text-white font-semibold text-sm shadow-sm transition btn-press cursor-pointer"
+        >
+          <span>Tez xarid</span>
+          <svg class="w-4 h-4 hidden sm:block" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-pattern border-b border-rose-100/80 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Hero Text -->
+        <div class="lg:col-span-7 space-y-6 animate-fade-up">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-gold/40 text-rosewood text-xs sm:text-sm font-semibold shadow-2xs animate-shimmer-gold">
+            <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+            LOLA ATELIER • Nafis Moda yangi to'plami
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.4rem] font-bold text-plum leading-[1.14] tracking-tight">
+            Har kunda <span class="text-rosewood italic">nafosat</span> va zamonaviy uslub uyg'unligi
+          </h1>
+
+          <p class="text-base sm:text-lg text-plum/75 max-w-2xl leading-relaxed">
+            Nafis ko'ylaklar, abaya va tunikalar, kastyum-shimlar hamda ustki kiyimlar. O'zingizga mos kiyim va o'lchamni tanlang — ma'lumotlaringizni to'ldirib, darhol buyurtma bering.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a
+              href="#kolleksiya"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-rosewood hover:bg-burgundy text-white font-semibold text-sm sm:text-base shadow-md transition btn-press"
+            >
+              <span>Katalogga o'tish</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+
+            <button
+              type="button"
+              onclick="openOrderModalWithProduct(null)"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-rose-50 text-plum font-semibold text-sm sm:text-base border border-rose-200 transition btn-press cursor-pointer"
+            >
+              <svg class="w-5 h-5 text-rosewood" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+              </svg>
+              <span>Ma'lumot to'ldirish</span>
+            </button>
+          </div>
+
+          <!-- Mini Stats -->
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-rose-200/60 max-w-lg">
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-plum">100%</p>
+              <p class="text-xs sm:text-sm text-plum/65">Sifatli mato</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-rosewood">20+</p>
+              <p class="text-xs sm:text-sm text-plum/65">Shahar va hudud</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-plum">24/7</p>
+              <p class="text-xs sm:text-sm text-plum/65">Tezkor qabul</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Featured Dress Photo Showcase Card -->
+        <div class="lg:col-span-5 animate-float-slow">
+          <div class="relative rounded-3xl bg-gradient-to-br from-[#fff5f7] via-[#fce7ec] to-[#f5d7c4]/60 p-5 sm:p-6 border border-gold/40 shadow-xl">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-white/95 text-rosewood text-xs font-bold tracking-wide uppercase border border-rose-100">
+                Hafta ko'ylagi
+              </span>
+              <span class="text-xs font-semibold text-plum/75">XS — XL o'lchamlar</span>
+            </div>
+
+            <div class="rounded-2xl bg-white p-3.5 border border-rose-100 flex flex-col">
+              <div class="relative h-64 sm:h-72 w-full rounded-xl overflow-hidden bg-blush group">
+                <img
+                  src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80"
+                  alt="Nafis Oqshom Ko'ylagi"
+                  onerror="handleImageFallback(this, 'Nafis Ko\'ylak')"
+                  class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+
+              <h3 class="font-serif text-xl font-bold text-plum mt-3.5">Nafis Oqshom Ko'ylagi</h3>
+              <p class="text-xs sm:text-sm text-plum/65 mt-1">Mayin va nafis bichimli ko'ylak, maxsus tadbirlar va sayr uchun</p>
+              <div class="mt-4 flex items-center justify-between w-full pt-3 border-t border-rose-100">
+                <span class="font-bold text-lg text-rosewood">340 000 so'm</span>
+                <button
+                  type="button"
+                  onclick="selectProductForOrder('prod-1')"
+                  class="px-4 py-2 rounded-xl bg-plum hover:bg-rosewood text-white text-xs font-semibold transition btn-press cursor-pointer"
+                >
+                  Tez xarid
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog & Filters Section -->
+  <section id="kolleksiya" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-xs uppercase tracking-widest font-bold text-rosewood">Katalog</span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-plum mt-1">Ayollar kiyimlari to'plami</h2>
+        <p class="text-sm sm:text-base text-plum/70 mt-1.5">
+          Bo'lim va o'lchamni tanlang — "Savatga qo'shish" yoki "Tez xarid" orqali xarid qilinayotgan kiyimni ko'ring.
+        </p>
+      </div>
+
+      <!-- Category Filter Tabs (Hammasi, Ko'ylaklar, Kastyum-shim, Ustki kiyim) -->
+      <div id="categoryTabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Kiyim toifalari">
+        <button data-category="all" class="cat-btn active-cat px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-rosewood text-white shadow-xs transition cursor-pointer">
+          Hammasi
+        </button>
+        <button data-category="koylak" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white hover:bg-rose-50 text-plum border border-rose-200/80 transition cursor-pointer">
+          Ko'ylaklar
+        </button>
+        <button data-category="kastyum" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white hover:bg-rose-50 text-plum border border-rose-200/80 transition cursor-pointer">
+          Kastyum-shim
+        </button>
+        <button data-category="ustki" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white hover:bg-rose-50 text-plum border border-rose-200/80 transition cursor-pointer">
+          Ustki kiyim
+        </button>
+      </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+      <!-- Rendered dynamically via JavaScript -->
+    </div>
+  </section>
+
+  <!-- Features / Why Us Section -->
+  <section id="afzalliklar" class="py-14 bg-white border-y border-rose-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs uppercase tracking-widest font-bold text-rosewood">Bizning afzalliklarimiz</span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-plum mt-1">Nima uchun LOLA ATELIER / Nafis Moda?</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="reveal-item p-6 sm:p-7 rounded-3xl bg-sand border border-rose-100 hover:border-gold/50 hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-2xl bg-blush text-rosewood flex items-center justify-center mb-4 border border-rose-200/60">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-plum mb-2">Tanlangan sifatli mato</h3>
+          <p class="text-sm text-plum/70 leading-relaxed">
+            Nafis ko'ylaklar, abaya va tunikalar, bluzka, kastyum-shim va ustki kiyimlar uchun puxta tanlangan matolar.
+          </p>
+        </div>
+
+        <div class="reveal-item p-6 sm:p-7 rounded-3xl bg-sand border border-rose-100 hover:border-gold/50 hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-2xl bg-blush text-rosewood flex items-center justify-center mb-4 border border-rose-200/60">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-plum mb-2">Barcha shaharlarga yetkazish</h3>
+          <p class="text-sm text-plum/70 leading-relaxed">
+            Toshkent, Samarqand, Buxoro, Andijon, Farg'ona, Namangan, Nukus va boshqa barcha shaharlarga yetkazib berish.
+          </p>
+        </div>
+
+        <div class="reveal-item p-6 sm:p-7 rounded-3xl bg-sand border border-rose-100 hover:border-gold/50 hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-2xl bg-blush text-rosewood flex items-center justify-center mb-4 border border-rose-200/60">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-plum mb-2">Tez va sodda rasmiylashtirish</h3>
+          <p class="text-sm text-plum/70 leading-relaxed">
+            Ism, familiya, +998 raqam va shaharni kiriting — buyurtmangiz darhol Telegram kanalimizga yuboriladi.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inline Order Section ("Ma'lumot to'ldirish") -->
+  <section id="buyurtma-bolimi" class="py-14 sm:py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="rounded-3xl bg-white border border-rose-200/80 shadow-lg p-6 sm:p-10">
+      <div class="text-center max-w-xl mx-auto mb-8">
+        <span class="text-xs uppercase tracking-widest font-bold text-rosewood">Ma'lumot to'ldirish</span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-plum mt-1">Buyurtmani rasmiylashtirish</h2>
+        <p class="text-sm text-plum/70 mt-2">
+          Xarid qilinayotgan mahsulot, o'lcham va narx quyida ko'rinadi. Ma'lumotlaringizni kiriting va buyurtmani yuboring.
+        </p>
+      </div>
+
+      <!-- Embedded Order Form Container (shared logic with modal) -->
+      <div id="inlineOrderMount"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="aloqa" class="bg-plum text-rose-100 py-12 border-t border-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+      <div>
+        <p class="font-serif text-2xl font-bold text-white">LOLA ATELIER <span class="text-rose-200 font-normal text-lg">/ Nafis Moda</span></p>
+        <p class="text-xs sm:text-sm text-rose-200/80 mt-1">Ayollar kiyimlari butigi • O'zbekiston bo'ylab yetkazib berish</p>
+      </div>
+      <div class="text-xs sm:text-sm text-rose-200/80">
+        © <span id="currentYear"></span> LOLA ATELIER (Nafis Moda). Barcha huquqlar himoyalangan.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ORDER MODAL -->
+  <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-plum/60 backdrop-blur-xs overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="relative w-full max-w-2xl rounded-3xl bg-white border border-rose-100 shadow-2xl p-6 sm:p-8 my-auto animate-modal-pop max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-rose-100 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-rosewood">Ma'lumot to'ldirish</span>
+          <h3 id="orderModalTitle" class="font-serif text-2xl font-bold text-plum">Buyurtmani rasmiylashtirish</h3>
+        </div>
+        <button
+          id="closeOrderModalBtn"
+          type="button"
+          class="w-10 h-10 rounded-2xl bg-blush hover:bg-rose-100 text-plum flex items-center justify-center transition cursor-pointer"
+          aria-label="Oynani yopish"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="modalOrderMount"></div>
+    </div>
+  </div>
+
+  <!-- CART DRAWER / MODAL -->
+  <div id="cartModal" class="fixed inset-0 z-50 hidden items-center justify-end bg-plum/55 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
+    <div class="w-full max-w-md h-full bg-white shadow-2xl flex flex-col justify-between p-6 border-l border-rose-100 animate-modal-pop">
+      <div class="flex items-center justify-between pb-4 border-b border-rose-100">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-5 h-5 text-rosewood" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <h3 id="cartModalTitle" class="font-serif text-xl font-bold text-plum">Savatingiz</h3>
+        </div>
+        <button
+          id="closeCartModalBtn"
+          type="button"
+          class="w-9 h-9 rounded-xl bg-blush hover:bg-rose-100 text-plum flex items-center justify-center transition cursor-pointer"
+          aria-label="Savatni yopish"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto py-4 space-y-3">
+        <!-- Cart items rendered dynamically -->
+      </div>
+
+      <div class="pt-4 border-t border-rose-100 space-y-4">
+        <div class="flex items-center justify-between text-base font-bold text-plum">
+          <span>Jami summa:</span>
+          <span id="cartTotalPrice" class="text-lg text-rosewood">0 so'm</span>
+        </div>
+        <button
+          id="checkoutCartBtn"
+          type="button"
+          class="w-full py-3.5 px-5 rounded-2xl bg-rosewood hover:bg-burgundy text-white font-semibold text-sm sm:text-base shadow-md transition btn-press cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+        >
+          Buyurtmani rasmiylashtirish
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast / Status Banner -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl bg-plum text-white px-4 py-3.5 shadow-xl border border-gold/40 text-sm font-medium flex items-center gap-3">
+    <span id="toastIcon" class="text-rose-300 shrink-0"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. TELEGRAM CONFIGURATION & UZBEKISTAN CITIES / REGIONS LIST
+    // =========================================================================
+    const TELEGRAM_BOT_TOKEN = "9161795904:AAFSfz21ml810GbJR7Foi0Ok3bZ-FSSRabQ";
+    const TELEGRAM_CHAT_ID = "-1005755605056";
+
+    const UZBEKISTAN_LOCATIONS = [
+      "Toshkent shahri",
+      "Toshkent viloyati",
+      "Angren",
+      "Olmaliq",
+      "Chirchiq",
+      "Bekobod",
+      "Yangiyo'l",
+      "Parkent",
+      "Samarqand",
+      "Kattaqo'rg'on",
+      "Urgut",
+      "Buxoro",
+      "G'ijduvon",
+      "Kogon",
+      "Andijon",
+      "Asaka",
+      "Shahrixon",
+      "Xo'jaobod",
+      "Farg'ona",
+      "Marg'ilon",
+      "Qo'qon",
+      "Quvasoy",
+      "Rishton",
+      "Namangan",
+      "Chust",
+      "Pop",
+      "To'raqo'rg'on",
+      "Navoiy",
+      "Zarafshon",
+      "Uchquduq",
+      "Nurota",
+      "Qarshi",
+      "Shahrisabz",
+      "Kitob",
+      "G'uzor",
+      "Termiz",
+      "Denov",
+      "Boysun",
+      "Sherobod",
+      "Urganch",
+      "Xiva",
+      "Hazorasp",
+      "Shovot",
+      "Nukus",
+      "Xo'jayli",
+      "Qo'ng'irot",
+      "To'rtko'l",
+      "Beruniy",
+      "Jizzax",
+      "Zomin",
+      "G'allaorol",
+      "Guliston",
+      "Yangiyer",
+      "Sirdaryo"
+    ];
+
+    // =========================================================================
+    // 2. WOMEN'S CLOTHING CATALOG DATA (WITH REAL PHOTOGRAPHY + FALLBACK)
+    // =========================================================================
+    const PRODUCTS = [
+      {
+        id: "prod-1",
+        name: "Nafis Oqshom Ko'ylagi",
+        category: "koylak",
+        categoryLabel: "Ko'ylaklar",
+        price: 340000,
+        sizes: ["XS", "S", "M", "L", "XL"],
+        badge: "Xit mahsulot",
+        image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80",
+        description: "Mayin matodan tikilgan, nafis bichimli ko'ylak — tantanali va kundalik ko'rinish uchun."
+      },
+      {
+        id: "prod-2",
+        name: "Klassik Kastyum-Shim To'plami",
+        category: "kastyum",
+        categoryLabel: "Kastyum-shim",
+        price: 460000,
+        sizes: ["XS", "S", "M", "L", "XL"],
+        badge: "Yangi",
+        image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80",
+        description: "Zamonaviy ayollar uchun qulay kesimli kastyum-shim — ofis, uchrashuv va ish kunlari uchun."
+      },
+      {
+        id: "prod-3",
+        name: "Nafis Abaya va Tunika",
+        category: "ustki",
+        categoryLabel: "Ustki kiyim",
+        price: 365000,
+        sizes: ["XS", "S", "M", "L", "XL"],
+        badge: "LOLA ATELIER",
+        image: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=800&q=80",
+        description: "Erkin va mayin tushuvchi nafis abaya va tunika uslubidagi uzun libos."
+      },
+      {
+        id: "prod-4",
+        name: "Gulli Bahor Ko'ylagi",
+        category: "koylak",
+        categoryLabel: "Ko'ylaklar",
+        price: 275000,
+        sizes: ["XS", "S", "M", "L", "XL"],
+        badge: "Nafis Moda",
+        image: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=800&q=80",
+        description: "Yengil va yoqimli matodan tayyorlangan gulli ko'ylak, qulay kesim bilan."
+      },
+      {
+        id: "prod-5",
+        name: "Nafis Bluzka va Yubka / Shim",
+        category: "kastyum",
+        categoryLabel: "Kastyum-shim",
+        price: 295000,
+        sizes: ["XS", "S", "M", "L", "XL"],
+        badge: "Uslubli",
+        image: "https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=800&q=80",
+        description: "Zamonaviy ayollar bluzkasi va mos keluvchi shim/to'plam — har kuni nafis ko'rinish uchun."
+      },
+      {
+        id: "prod-6",
+        name: "Klassik Palto / Ustki Kiyim",
+        category: "ustki",
+        categoryLabel: "Ustki kiyim",
+        price: 520000,
+        sizes: ["XS", "S", "M", "L", "XL"],
+        badge: "Premium",
+        image: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=800&q=80",
+        description: "Sovuq va salqin ob-havo uchun nafis bichimli ustki kiyim — qulaylik va uslub uyg'unligi."
+      }
+    ];
+
+    // =========================================================================
+    // 3. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      activeCategory: "all",
+      selectedSizes: {}, // { [productId]: size }
+      cart: [], // [{ product, size, qty }]
+      directSelection: null // { product, size, qty } when user clicks "Tez xarid" on a single item
+    };
+
+    // Initialize default selected size for each product
+    PRODUCTS.forEach((p) => {
+      state.selectedSizes[p.id] = p.sizes.includes("M") ? "M" : p.sizes[0];
+    });
+
+    // =========================================================================
+    // 4. FORMATTING & UTILITY HELPERS
+    // =========================================================================
+    function formatPrice(amount) {
+      return Number(amount || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+    }
+
+    // Fallback SVG data-free visual replacement if an external photo fails to load
+    function handleImageFallback(imgEl, labelText) {
+      if (!imgEl || imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = "true";
+      const parent = imgEl.parentElement;
+      if (!parent) return;
+
+      const fallbackDiv = document.createElement("div");
+      fallbackDiv.className =
+        "w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#fff5f7] via-[#fae3e9] to-[#f4dec8] p-4 text-center";
+      fallbackDiv.innerHTML = `
+        <svg class="w-16 h-16 text-rosewood/80 mb-2" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <span class="font-serif text-sm font-bold text-plum">${labelText || "Ayollar kiyimi"}</span>
+        <span class="text-[11px] text-rosewood font-medium mt-0.5">LOLA ATELIER • Nafis Moda</span>
+      `;
+      imgEl.replaceWith(fallbackDiv);
+    }
+
+    function showToast(message, isError = false) {
+      const toast = document.getElementById("toastBanner");
+      const textEl = document.getElementById("toastText");
+      const iconEl = document.getElementById("toastIcon");
+
+      textEl.textContent = message;
+      iconEl.innerHTML = isError
+        ? `<svg class="w-5 h-5 text-red-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
+        : `<svg class="w-5 h-5 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+
+      toast.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 4200);
+    }
+
+    // =========================================================================
+    // 5. RENDER CATALOG, SIZES & CART
+    // =========================================================================
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const filtered = state.activeCategory === "all"
+        ? PRODUCTS
+        : PRODUCTS.filter((p) => p.category === state.activeCategory);
+
+      grid.innerHTML = filtered.map((product) => {
+        const currentSize = state.selectedSizes[product.id];
+        return `
+          <article class="product-card reveal-item is-visible rounded-3xl bg-white border border-rose-100 p-4 sm:p-5 flex flex-col justify-between">
+            <div>
+              <!-- Product Photo Header -->
+              <div
+                onclick="selectProductForOrder('${product.id}')"
+                class="relative rounded-2xl bg-blush h-64 sm:h-72 flex items-center justify-center overflow-hidden mb-4 cursor-pointer group"
+                title="Tez xarid qilish uchun bosing"
+              >
+                <img
+                  src="${product.image}"
+                  alt="${product.name}"
+                  loading="lazy"
+                  onerror="handleImageFallback(this, '${product.name.replace(/'/g, "\\'")}')"
+                  class="w-full h-full object-cover object-top photo-zoom"
+                />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-rosewood text-[11px] font-bold shadow-2xs border border-rose-100">
+                  ${product.badge}
+                </span>
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-plum/85 text-white text-[11px] font-medium">
+                  ${product.categoryLabel}
+                </span>
+              </div>
+
+              <!-- Title & Description -->
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-serif text-lg sm:text-xl font-bold text-plum leading-snug">${product.name}</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-plum/70 mt-1.5 line-clamp-2">${product.description}</p>
+
+              <!-- Size Selector -->
+              <div class="mt-4">
+                <span class="block text-[11px] font-semibold uppercase tracking-wider text-plum/60 mb-1.5">
+                  O'lchamni tanlang:
+                </span>
+                <div class="flex flex-wrap gap-1.5" id="sizes-${product.id}">
+                  ${product.sizes.map((sz) => {
+                    const active = sz === currentSize;
+                    return `
+                      <button
+                        type="button"
+                        onclick="selectProductSize('${product.id}', '${sz}')"
+                        class="min-w-[38px] h-8 px-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+                          active
+                            ? "bg-plum text-white shadow-2xs"
+                            : "bg-blush hover:bg-rose-100 text-plum border border-rose-200/70"
+                        }"
+                      >
+                        ${sz}
+                      </button>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            </div>
+
+            <!-- Price & Action Buttons -->
+            <div class="mt-5 pt-4 border-t border-rose-100">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs text-plum/60 font-medium">Narxi:</span>
+                <span class="text-lg font-bold text-rosewood">${formatPrice(product.price)}</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onclick="addToCart('${product.id}')"
+                  class="py-2.5 px-3 rounded-xl bg-blush hover:bg-rose-100 text-plum font-semibold text-xs sm:text-sm border border-rose-200 transition btn-press cursor-pointer"
+                >
+                  Savatga qo'shish
+                </button>
+                <button
+                  type="button"
+                  onclick="selectProductForOrder('${product.id}')"
+                  class="py-2.5 px-3 rounded-xl bg-rosewood hover:bg-burgundy text-white font-semibold text-xs sm:text-sm shadow-xs transition btn-press cursor-pointer"
+                >
+                  Tez xarid
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function selectProductSize(productId, size) {
+      state.selectedSizes[productId] = size;
+      if (state.directSelection && state.directSelection.product.id === productId) {
+        state.directSelection = { ...state.directSelection, size };
+      }
+      renderProducts();
+      refreshOrderItemSummaries();
+    }
+
+    function addToCart(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+      const size = state.selectedSizes[productId] || product.sizes[0];
+
+      // Switch active order source to cart when adding to cart
+      state.directSelection = null;
+
+      const existing = state.cart.find((item) => item.product.id === productId && item.size === size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ product, size, qty: 1 });
+      }
+
+      updateCartUI();
+      showToast(`"${product.name}" (${size}) savatga qo'shildi`);
+    }
+
+    function updateCartQty(index, delta) {
+      const item = state.cart[index];
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function removeCartItem(index) {
+      state.cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById("cartCountBadge");
+      const container = document.getElementById("cartItemsContainer");
+      const totalEl = document.getElementById("cartTotalPrice");
+      const checkoutBtn = document.getElementById("checkoutCartBtn");
+
+      const totalCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalAmount = state.cart.reduce((sum, item) => sum + item.product.price * item.qty, 0);
+
+      badge.textContent = totalCount;
+      totalEl.textContent = formatPrice(totalAmount);
+      checkoutBtn.disabled = state.cart.length === 0;
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-14 px-4">
+            <p class="font-serif text-lg font-bold text-plum">Savat hozircha bo'sh</p>
+            <p class="text-xs sm:text-sm text-plum/65 mt-1">Katalogdan yoqtirgan kiyimingizni qo'shing yoki tez xarid tugmasini bosing.</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = state.cart.map((item, idx) => `
+          <div class="p-3 rounded-2xl bg-sand border border-rose-100 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img
+                src="${item.product.image}"
+                alt="${item.product.name}"
+                onerror="handleImageFallback(this, '${item.product.name.replace(/'/g, "\\'")}')"
+                class="w-12 h-14 rounded-xl object-cover object-top shrink-0 border border-rose-100"
+              />
+              <div class="min-w-0">
+                <p class="font-semibold text-sm text-plum truncate">${item.product.name}</p>
+                <p class="text-xs text-plum/65 mt-0.5">
+                  O'lcham: <span class="font-bold text-rosewood">${item.size}</span> • ${formatPrice(item.product.price)}
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="updateCartQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-white border border-rose-200 font-bold text-sm hover:bg-rose-50 cursor-pointer">−</button>
+              <span class="w-6 text-center text-xs font-bold">${item.qty}</span>
+              <button type="button" onclick="updateCartQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-white border border-rose-200 font-bold text-sm hover:bg-rose-50 cursor-pointer">+</button>
+              <button type="button" onclick="removeCartItem(${idx})" class="ml-1 w-7 h-7 rounded-lg text-rosewood hover:bg-rose-100 flex items-center justify-center cursor-pointer" title="O'chirish">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      refreshOrderItemSummaries();
+    }
+
+    // =========================================================================
+    // 6. ORDER FORM BUILDER (USED IN BOTH INLINE SECTION & ORDER MODAL)
+    // =========================================================================
+    function createOrderFormHtml(prefix) {
+      const cityOptions = UZBEKISTAN_LOCATIONS.map(
+        (city) => `<option value="${city}">${city}</option>`
+      ).join("");
+
+      const productOptions = PRODUCTS.map(
+        (p) => `<option value="${p.id}">${p.name} — ${formatPrice(p.price)}</option>`
+      ).join("");
+
+      return `
+        <form id="orderForm-${prefix}" data-prefix="${prefix}" class="space-y-5" novalidate>
+          <!-- Purchased Item Summary Card ("Xarid qilinayotgan mahsulot") -->
+          <div class="rounded-2xl bg-blush/80 border border-rose-200/90 p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-rosewood">
+                Xarid qilinayotgan mahsulot
+              </span>
+              <span id="summaryTotalBadge-${prefix}" class="inline-flex items-center px-3 py-1 rounded-full bg-white text-rosewood font-bold text-xs sm:text-sm border border-rose-200">
+                0 so'm
+              </span>
+            </div>
+
+            <div id="purchasedSummary-${prefix}" class="text-sm text-plum font-medium space-y-2">
+              <!-- Populated dynamically with thumbnail, size, qty & price -->
+            </div>
+
+            <!-- Optional quick product & size switcher when ordering directly -->
+            <div id="manualProductPicker-${prefix}" class="mt-3.5 pt-3 border-t border-rose-200/70 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="quickProduct-${prefix}" class="block text-xs font-semibold text-plum/80 mb-1">
+                  Mahsulotni tanlash
+                </label>
+                <select id="quickProduct-${prefix}" class="w-full rounded-xl bg-white border border-rose-200 px-3 py-2 text-xs sm:text-sm text-plum focus:outline-none focus:ring-2 focus:ring-rosewood/40">
+                  ${productOptions}
+                </select>
+              </div>
+              <div>
+                <label for="quickSize-${prefix}" class="block text-xs font-semibold text-plum/80 mb-1">
+                  O'lcham
+                </label>
+                <select id="quickSize-${prefix}" class="w-full rounded-xl bg-white border border-rose-200 px-3 py-2 text-xs sm:text-sm text-plum focus:outline-none focus:ring-2 focus:ring-rosewood/40">
+                  <option value="XS">XS</option>
+                  <option value="S">S</option>
+                  <option value="M" selected>M</option>
+                  <option value="L">L</option>
+                  <option value="XL">XL</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Separate First Name ("Ism") & Last Name ("Familiya") -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="firstName-${prefix}" class="block text-xs sm:text-sm font-semibold text-plum mb-1.5">
+                Ism <span class="text-rosewood">*</span>
+              </label>
+              <input
+                id="firstName-${prefix}"
+                name="firstName"
+                type="text"
+                placeholder="Masalan: Madina"
+                autocomplete="given-name"
+                class="w-full rounded-2xl bg-sand border border-rose-200 px-4 py-3 text-sm text-plum placeholder:text-plum/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rosewood/40 transition"
+              />
+              <p id="err-firstName-${prefix}" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
+            </div>
+
+            <div>
+              <label for="lastName-${prefix}" class="block text-xs sm:text-sm font-semibold text-plum mb-1.5">
+                Familiya <span class="text-rosewood">*</span>
+              </label>
+              <input
+                id="lastName-${prefix}"
+                name="lastName"
+                type="text"
+                placeholder="Masalan: Karimova"
+                autocomplete="family-name"
+                class="w-full rounded-2xl bg-sand border border-rose-200 px-4 py-3 text-sm text-plum placeholder:text-plum/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rosewood/40 transition"
+              />
+              <p id="err-lastName-${prefix}" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
+            </div>
+          </div>
+
+          <!-- Phone Number with Fixed +998 Prefix & Address/City -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="phoneDigits-${prefix}" class="block text-xs sm:text-sm font-semibold text-plum mb-1.5">
+                Telefon raqam (+998) <span class="text-rosewood">*</span>
+              </label>
+              <div class="flex items-center rounded-2xl bg-sand border border-rose-200 focus-within:bg-white focus-within:ring-2 focus-within:ring-rosewood/40 overflow-hidden transition">
+                <span class="px-3.5 py-3 bg-rose-100/70 text-plum font-bold text-sm select-none border-r border-rose-200">
+                  +998
+                </span>
+                <input
+                  id="phoneDigits-${prefix}"
+                  name="phoneDigits"
+                  type="tel"
+                  inputmode="numeric"
+                  maxlength="12"
+                  placeholder="90 123 45 67"
+                  autocomplete="tel-national"
+                  class="w-full bg-transparent px-3.5 py-3 text-sm font-medium text-plum placeholder:text-plum/40 focus:outline-none"
+                />
+              </div>
+              <p id="err-phone-${prefix}" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
+            </div>
+
+            <!-- All Uzbekistan Cities / Regions -->
+            <div>
+              <label for="city-${prefix}" class="block text-xs sm:text-sm font-semibold text-plum mb-1.5">
+                Manzil / Shahar <span class="text-rosewood">*</span>
+              </label>
+              <select
+                id="city-${prefix}"
+                name="city"
+                class="w-full rounded-2xl bg-sand border border-rose-200 px-4 py-3 text-sm text-plum focus:bg-white focus:outline-none focus:ring-2 focus:ring-rosewood/40 transition cursor-pointer"
+              >
+                <option value="">Shahar yoki viloyatni tanlang...</option>
+                ${cityOptions}
+              </select>
+              <p id="err-city-${prefix}" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
+            </div>
+          </div>
+
+          <!-- Optional Street / Neighborhood Detail Field -->
+          <div>
+            <label for="addressNote-${prefix}" class="block text-xs sm:text-sm font-semibold text-plum mb-1.5">
+              Ko'cha, mahalla yoki mo'ljal (ixtiyoriy)
+            </label>
+            <input
+              id="addressNote-${prefix}"
+              name="addressNote"
+              type="text"
+              placeholder="Masalan: Chilonzor 5-kvartal, mo'ljal..."
+              class="w-full rounded-2xl bg-sand border border-rose-200 px-4 py-2.5 text-sm text-plum placeholder:text-plum/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rosewood/40 transition"
+            />
+          </div>
+
+          <!-- Feedback Alert Box -->
+          <div id="feedbackBox-${prefix}" class="hidden rounded-2xl p-4 text-sm font-medium"></div>
+
+          <!-- Submit Button -->
+          <button
+            id="submitBtn-${prefix}"
+            type="submit"
+            class="w-full py-3.5 px-6 rounded-2xl bg-rosewood hover:bg-burgundy text-white font-semibold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 transition btn-press cursor-pointer"
+          >
+            <span>Buyurtmani yuborish</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+            </svg>
+          </button>
+        </form>
+      `;
+    }
+
+    // Mount forms into both the inline page section and the modal
+    document.getElementById("inlineOrderMount").innerHTML = createOrderFormHtml("inline");
+    document.getElementById("modalOrderMount").innerHTML = createOrderFormHtml("modal");
+
+    // Get current items being purchased (either direct item, cart items, or default first product)
+    function getActivePurchaseItems() {
+      if (state.directSelection) {
+        return [state.directSelection];
+      }
+      if (state.cart.length > 0) {
+        return state.cart;
+      }
+      const fallbackProd = PRODUCTS[0];
+      const fallbackSize = state.selectedSizes[fallbackProd.id] || "M";
+      return [{ product: fallbackProd, size: fallbackSize, qty: 1 }];
+    }
+
+    function refreshOrderItemSummaries() {
+      ["inline", "modal"].forEach((prefix) => {
+        const summaryEl = document.getElementById(`purchasedSummary-${prefix}`);
+        const totalBadge = document.getElementById(`summaryTotalBadge-${prefix}`);
+        const quickProdSelect = document.getElementById(`quickProduct-${prefix}`);
+        const quickSizeSelect = document.getElementById(`quickSize-${prefix}`);
+        const pickerWrap = document.getElementById(`manualProductPicker-${prefix}`);
+
+        if (!summaryEl || !totalBadge) return;
+
+        const usingCart = !state.directSelection && state.cart.length > 0;
+        if (pickerWrap) {
+          pickerWrap.classList.toggle("hidden", usingCart);
+        }
+
+        const items = getActivePurchaseItems();
+        const totalSum = items.reduce((acc, item) => acc + item.product.price * item.qty, 0);
+
+        summaryEl.innerHTML = items.map((item) => `
+          <div class="flex items-center justify-between gap-3 py-1.5 border-b border-rose-200/40 last:border-none">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img
+                src="${item.product.image}"
+                alt="${item.product.name}"
+                onerror="handleImageFallback(this, '${item.product.name.replace(/'/g, "\\'")}')"
+                class="w-10 h-12 rounded-lg object-cover object-top shrink-0 border border-rose-200/70"
+              />
+              <span class="truncate">
+                <strong class="text-plum">${item.product.name}</strong>
+                <span class="text-xs text-plum/70"> (O'lcham: <b>${item.size}</b>, ${item.qty} dona)</span>
+              </span>
+            </div>
+            <span class="font-semibold text-rosewood whitespace-nowrap">
+              ${formatPrice(item.product.price * item.qty)}
+            </span>
+          </div>
+        `).join("");
+
+        totalBadge.textContent = formatPrice(totalSum);
+
+        if (quickProdSelect && quickSizeSelect && items.length === 1) {
+          quickProdSelect.value = items[0].product.id;
+          quickSizeSelect.value = items[0].size;
+        }
+      });
+    }
+
+    // Wire up quick product/size selectors inside both forms
+    ["inline", "modal"].forEach((prefix) => {
+      const quickProd = document.getElementById(`quickProduct-${prefix}`);
+      const quickSize = document.getElementById(`quickSize-${prefix}`);
+
+      const handleQuickChange = () => {
+        const prod = PRODUCTS.find((p) => p.id === quickProd.value) || PRODUCTS[0];
+        const sz = quickSize.value || "M";
+        state.directSelection = { product: prod, size: sz, qty: 1 };
+        state.selectedSizes[prod.id] = sz;
+        refreshOrderItemSummaries();
+        renderProducts();
+      };
+
+      if (quickProd) quickProd.addEventListener("change", handleQuickChange);
+      if (quickSize) quickSize.addEventListener("change", handleQuickChange);
+    });
+
+    // =========================================================================
+    // 7. INPUT SANITIZATION & VALIDATION
+    // =========================================================================
+    function sanitizeLettersOnly(value) {
+      return value.replace(/[^A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ’'`\s-]/g, "");
+    }
+
+    function formatUzPhoneDigits(raw) {
+      const digitsOnly = raw.replace(/\D/g, "").slice(0, 9);
+      const parts = [];
+      if (digitsOnly.length > 0) parts.push(digitsOnly.slice(0, 2));
+      if (digitsOnly.length > 2) parts.push(digitsOnly.slice(2, 5));
+      if (digitsOnly.length > 5) parts.push(digitsOnly.slice(5, 7));
+      if (digitsOnly.length > 7) parts.push(digitsOnly.slice(7, 9));
+      return parts.join(" ");
+    }
+
+    ["inline", "modal"].forEach((prefix) => {
+      const firstInput = document.getElementById(`firstName-${prefix}`);
+      const lastInput = document.getElementById(`lastName-${prefix}`);
+      const phoneInput = document.getElementById(`phoneDigits-${prefix}`);
+
+      if (firstInput) {
+        firstInput.addEventListener("input", (e) => {
+          e.target.value = sanitizeLettersOnly(e.target.value);
+        });
+      }
+
+      if (lastInput) {
+        lastInput.addEventListener("input", (e) => {
+          e.target.value = sanitizeLettersOnly(e.target.value);
+        });
+      }
+
+      if (phoneInput) {
+        phoneInput.addEventListener("input", (e) => {
+          e.target.value = formatUzPhoneDigits(e.target.value);
+        });
+      }
+    });
+
+    function setFieldError(id, msg) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (msg) {
+        el.textContent = msg;
+        el.classList.remove("hidden");
+      } else {
+        el.textContent = "";
+        el.classList.add("hidden");
+      }
+    }
+
+    function validateOrderForm(prefix) {
+      const firstName = document.getElementById(`firstName-${prefix}`).value.trim();
+      const lastName = document.getElementById(`lastName-${prefix}`).value.trim();
+      const phoneDigits = document.getElementById(`phoneDigits-${prefix}`).value.replace(/\D/g, "");
+      const city = document.getElementById(`city-${prefix}`).value.trim();
+
+      let valid = true;
+
+      if (!firstName || firstName.length < 2) {
+        setFieldError(`err-firstName-${prefix}`, "Ismni kiriting (kamida 2 ta harf).");
+        valid = false;
+      } else {
+        setFieldError(`err-firstName-${prefix}`, "");
+      }
+
+      if (!lastName || lastName.length < 2) {
+        setFieldError(`err-lastName-${prefix}`, "Familiyani kiriting (kamida 2 ta harf).");
+        valid = false;
+      } else {
+        setFieldError(`err-lastName-${prefix}`, "");
+      }
+
+      if (phoneDigits.length !== 9) {
+        setFieldError(`err-phone-${prefix}`, "+998 dan keyin 9 ta raqam kiriting (masalan: 90 123 45 67).");
+        valid = false;
+      } else {
+        setFieldError(`err-phone-${prefix}`, "");
+      }
+
+      if (!city) {
+        setFieldError(`err-city-${prefix}`, "Shahar yoki viloyatni tanlang.");
+        valid = false;
+      } else {
+        setFieldError(`err-city-${prefix}`, "");
+      }
+
+      return {
+        valid,
+        data: {
+          firstName,
+          lastName,
+          phone: `+998${phoneDigits}`,
+          city,
+          addressNote: document.getElementById(`addressNote-${prefix}`).value.trim()
+        }
+      };
+    }
+
+    // =========================================================================
+    // 8. TELEGRAM BOT API SUBMISSION
+    // =========================================================================
+    async function sendOrderToTelegram(customer, items) {
+      const itemsLines = items
+        .map(
+          (item, index) =>
+            `${index + 1}. <b>${item.product.name}</b> — O'lcham: <b>${item.size}</b> | ${item.qty} dona (${formatPrice(
+              item.product.price * item.qty
+            )})`
+        )
+        .join("\n");
+
+      const totalSum = items.reduce((sum, item) => sum + item.product.price * item.qty, 0);
+
+      const messageText = [
+        "🛍 <b>YANGI BUYURTMA — LOLA ATELIER (Nafis Moda)</b>",
+        "━━━━━━━━━━━━━━━━━━━━",
+        `👤 <b>Ism:</b> ${customer.firstName}`,
+        `👥 <b>Familiya:</b> ${customer.lastName}`,
+        `📞 <b>Telefon:</b> ${customer.phone}`,
+        `📍 <b>Manzil / Shahar:</b> ${customer.city}`,
+        customer.addressNote ? `🏠 <b>Ko'cha / Mo'ljal:</b> ${customer.addressNote}` : "",
+        "━━━━━━━━━━━━━━━━━━━━",
+        "👗 <b>Xarid qilingan mahsulotlar va o'lchamlar:</b>",
+        itemsLines,
+        "━━━━━━━━━━━━━━━━━━━━",
+        `💰 <b>Jami summa:</b> <b>${formatPrice(totalSum)}</b>`
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      const endpoint = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: TELEGRAM_CHAT_ID,
+          text: messageText,
+          parse_mode: "HTML"
+        })
+      });
+
+      const result = await response.json();
+      if (!response.ok || !result.ok) {
+        throw new Error(result.description || "Telegram API xatoligi");
+      }
+      return result;
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const prefix = form.dataset.prefix;
+      const feedbackBox = document.getElementById(`feedbackBox-${prefix}`);
+      const submitBtn = document.getElementById(`submitBtn-${prefix}`);
+
+      const { valid, data } = validateOrderForm(prefix);
+      if (!valid) {
+        feedbackBox.className = "rounded-2xl p-4 text-sm font-medium bg-red-50 text-red-700 border border-red-200";
+        feedbackBox.textContent = "Iltimos, ism, familiya, +998 raqam va shaharni to'g'ri kiriting.";
+        feedbackBox.classList.remove("hidden");
+        return;
+      }
+
+      const items = getActivePurchaseItems();
+
+      submitBtn.disabled = true;
+      const originalBtnHtml = submitBtn.innerHTML;
+      submitBtn.innerHTML = `<span>Yuborilmoqda...</span>`;
+
+      sendOrderToTelegram(data, items)
+        .then(() => {
+          feedbackBox.className = "rounded-2xl p-4 text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200";
+          feedbackBox.textContent = "Buyurtmangiz muvaffaqiyatli yuborildi! Tez orada siz bilan bog'lanamiz.";
+          feedbackBox.classList.remove("hidden");
+
+          showToast("Buyurtma Telegramga yuborildi!");
+
+          if (!state.directSelection && state.cart.length > 0) {
+            state.cart = [];
+            updateCartUI();
+          }
+
+          form.reset();
+          refreshOrderItemSummaries();
+        })
+        .catch((err) => {
+          console.error("Telegram order error:", err);
+          feedbackBox.className = "rounded-2xl p-4 text-sm font-medium bg-red-50 text-red-700 border border-red-200";
+          feedbackBox.textContent = "Yuborishda xatolik yuz berdi. Internet aloqasi yoki bot sozlamalarini tekshirib, qayta urinib ko'ring.";
+          feedbackBox.classList.remove("hidden");
+          showToast("Yuborishda xatolik yuz berdi", true);
+        })
+        .finally(() => {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHtml;
+        });
+    }
+
+    document.getElementById("orderForm-inline").addEventListener("submit", handleFormSubmit);
+    document.getElementById("orderForm-modal").addEventListener("submit", handleFormSubmit);
+
+    // =========================================================================
+    // 9. MODALS, FILTERS & NAVIGATION CONTROLS
+    // =========================================================================
+    function openOrderModalWithProduct(productId) {
+      if (productId) {
+        const prod = PRODUCTS.find((p) => p.id === productId);
+        if (prod) {
+          const sz = state.selectedSizes[prod.id] || prod.sizes[0];
+          state.directSelection = { product: prod, size: sz, qty: 1 };
+        }
+      } else if (state.cart.length === 0) {
+        const first = PRODUCTS[0];
+        state.directSelection = { product: first, size: state.selectedSizes[first.id] || "M", qty: 1 };
+      }
+
+      refreshOrderItemSummaries();
+      const modal = document.getElementById("orderModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function selectProductForOrder(productId) {
+      openOrderModalWithProduct(productId);
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById("orderModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function openCartModal() {
+      updateCartUI();
+      const modal = document.getElementById("cartModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCartModal() {
+      const modal = document.getElementById("cartModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("closeOrderModalBtn").addEventListener("click", closeOrderModal);
+    document.getElementById("openCartBtn").addEventListener("click", openCartModal);
+    document.getElementById("closeCartModalBtn").addEventListener("click", closeCartModal);
+
+    document.getElementById("openDirectOrderBtn").addEventListener("click", () => {
+      state.directSelection = null;
+      openOrderModalWithProduct(null);
+    });
+
+    document.getElementById("checkoutCartBtn").addEventListener("click", () => {
+      if (state.cart.length === 0) return;
+      state.directSelection = null;
+      closeCartModal();
+      openOrderModalWithProduct(null);
+    });
+
+    document.getElementById("orderModal").addEventListener("click", (e) => {
+      if (e.target.id === "orderModal") closeOrderModal();
+    });
+    document.getElementById("cartModal").addEventListener("click", (e) => {
+      if (e.target.id === "cartModal") closeCartModal();
+    });
+
+    document.querySelectorAll(".cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach((b) => {
+          b.className = "cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white hover:bg-rose-50 text-plum border border-rose-200/80 transition cursor-pointer";
+        });
+        btn.className = "cat-btn active-cat px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-rosewood text-white shadow-xs transition cursor-pointer";
+        state.activeCategory = btn.dataset.category;
+        renderProducts();
+      });
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll(".reveal-item").forEach((el) => observer.observe(el));
+
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+    renderProducts();
+    updateCartUI();
+    refreshOrderItemSummaries();
+  </script>
+</body>
+</html>
